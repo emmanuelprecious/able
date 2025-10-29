@@ -12,6 +12,36 @@ dist
 dist-ssr
 *.local
 
+# Cache
+.cache
+.next
+.out
+.nuxt
+.svelte-kit
+.vite
+
+# Miscellaneous
+.env
+.env.local
+.env.*.local
+.env.test
+.env.production.local
+
+# IDEs and editors
+.vscode
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite cache
+.vite
+# Build output
+build
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -14,11 +14,17 @@
   font-style: normal;
 }
 
-
 @font-face {
   font-family: 'ArialRegular';
   src: url('/src/assets/fonts/arial-mt/ARIALROUNDEDMT.TTF') format('ttf');
   font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ArialRoundedMt';
+  src: url('/src/assets/fonts/arial-mt/ArialRoundedMTBold.ttf') format('ttf');
+  font-weight: 700;
   font-style: normal;
 }
 
@@ -29,7 +35,6 @@
   font-style: normal;
 }
 
-
 body {
   margin: 0;
   font-family: 'LatoRegular', sans-serif;
@@ -37,10 +42,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@theme {
+:root {
   /* FONT FAMILIES */
   --font-lato-regular: 'LatoRegular', sans-serif;
   --font-lato-bold: 'LatoBold', sans-serif;
   --font-arial-regular: 'ArialRegular', sans-serif;
+  --font-arial-rounded: 'ArialRoundedMt', sans-serif;
   --font-arial-bold: 'ArialBold', sans-serif;
 }
