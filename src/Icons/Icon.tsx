@@ -26,6 +26,24 @@ export function Icon({
     )
   }
 
+  if (name === Icons.ArrowDown) {
+    return (
+      <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={187.614}
+    height={187.614}
+    viewBox="0 0 187.614 187.614"
+  >
+    <path
+      id="arrow-down"
+      d="M44.176,0H63.147V121.689L93.906,90.931l13.415,13.415-53.66,53.66L0,104.346,13.415,90.931l30.76,30.76Z"
+      transform="translate(75.887 187.614) rotate(-135)"
+      fill="#fff"
+    />
+  </svg>
+    )
+  }
+
   // if (name === Icons.Setting) {
   //   return (
 

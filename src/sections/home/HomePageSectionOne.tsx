@@ -21,7 +21,7 @@ const HomePageSectionOne = () => {
                 {/* Hover logo (visible on hover) */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <div className="fixed xl:w-[916.64px] xl:h-[799.61px]">
-                        <Icon name={Icons.AbleALogo} fill="#A7A6A609" stroke="#A7A6A609" strokeWidth={1} width={"100%"} height={"100%"} />
+                        {/* <Icon name={Icons.AbleALogo} fill="#A7A6A609" stroke="#A7A6A609" strokeWidth={1} width={"100%"} height={"100%"} /> */}
                     </div>
                 </div>
             </div>
@@ -30,7 +30,8 @@ const HomePageSectionOne = () => {
             <img src={BackgroundImagePath} alt="background" className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 peer-hover:opacity-100 z-0" />
 
             {/* Gradient overlay for subtle contrast */}
-            <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#191B1D20] to-[#191B1D] pointer-events-none z-0" />
+            <div className="absolute inset-0 bg-linear-to-b from-black/10 via-black/40 to-black pointer-events-none z-0" />
+            {/* <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#191B1D20] to-[#191B1D] pointer-events-none z-0" /> */}
             {/* <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/20 to-black pointer-events-none z-0" /> */}
 
             {/* Vertical Text */}
