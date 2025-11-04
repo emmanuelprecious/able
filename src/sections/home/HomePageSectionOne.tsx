@@ -30,7 +30,8 @@ const HomePageSectionOne = () => {
             <img src={BackgroundImagePath} alt="background" className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 peer-hover:opacity-100 z-0" />
 
             {/* Gradient overlay for subtle contrast */}
-            <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#191B1D20] to-[#191B1D] pointer-events-none z-0" />
+            <div className="absolute inset-0 bg-linear-to-b from-black/10 via-black/40 to-black pointer-events-none z-0" />
+            {/* <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#191B1D20] to-[#191B1D] pointer-events-none z-0" /> */}
             {/* <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/20 to-black pointer-events-none z-0" /> */}
 
             {/* Vertical Text */}
