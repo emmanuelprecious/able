@@ -21,7 +21,7 @@ const HomePageSectionOne = () => {
                 {/* Hover logo (visible on hover) */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <div className="fixed xl:w-[916.64px] xl:h-[799.61px]">
-                        <Icon name={Icons.AbleALogo} fill="#A7A6A609" stroke="#A7A6A609" strokeWidth={1} width={"100%"} height={"100%"} />
+                        {/* <Icon name={Icons.AbleALogo} fill="#A7A6A609" stroke="#A7A6A609" strokeWidth={1} width={"100%"} height={"100%"} /> */}
                     </div>
                 </div>
             </div>

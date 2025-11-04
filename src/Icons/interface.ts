@@ -69,5 +69,6 @@ export enum Icons {
   DownloadIcon = "download-icon",
   FileIcons = "file-icon",
   SuccessMark = 'success-mark',
+  ArrowDown = 'arrow-down',
   
 }

@@ -11,13 +11,13 @@ const HomePageSectionTwo = () => {
                 {/* Default logo (visible before hover) */}
                 <div className="absolute inset-0 opacity-100 group-hover:opacity-0 transition-opacity duration-500">
                     <div className="fixed">
-                        <Icon
+                        {/* <Icon
                             name={Icons.AbleALogo}
                             fill="none"
                             strokeWidth={1}
                             width={916.64}
                             height={799.61}
-                        />
+                        /> */}
                     </div>
                 </div>
             </div>
