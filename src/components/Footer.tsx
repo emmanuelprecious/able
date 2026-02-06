@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import AlphaIcon from '../assets/alpha-icon-symbol-isolated-on-white-background-vector/alpha-icon-symbol-isolated-on-white-background-vector.png';
 import FooterText from '../assets/Group 13799/Group 13799.png';
 
@@ -73,10 +74,9 @@ const Footer = () => {
                 <div>
                     <h3 className="text-base font-bold text-white mb-6">Legal</h3>
                     <ul className="space-y-4 text-base text-gray-400">
-                        <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-                        <li><a href="#" className="hover:text-white transition-colors">Cookie Policy</a></li>
-                        <li><a href="#" className="hover:text-white transition-colors">Usage Policy</a></li>
+                        <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                        <li><Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms of Service</Link></li>
+                        <li><Link to="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
                     </ul>
                 </div>
             </div>

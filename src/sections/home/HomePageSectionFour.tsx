@@ -1,4 +1,4 @@
-import ProductImage from '../../assets/Group 13794/Group 13794.png';
+import ProductImage from '../../assets/Logo mark – 6-2.png';
 
 const OurStorySection = () => {
   return (
