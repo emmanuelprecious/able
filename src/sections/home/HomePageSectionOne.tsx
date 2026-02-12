@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import BackgroundImagePath from '../../assets/images/home-bg.png';
-import { Icon, Icons } from '../../Icons';
 
-// Background Stars Component - Independent of typing effect
+// Background Stars Component
 const BackgroundStars = () => {
     const [stars] = useState(() => {
         return Array.from({ length: 90 }, (_, i) => ({
@@ -13,10 +12,10 @@ const BackgroundStars = () => {
             opacity: Math.random() * 0.4 + 0.1,
             duration: Math.random() * 4 + 3,
             delay: Math.random() * 5,
-            moveSpeed: Math.random() * 40 + 20, // Very slow movement
-            moveX: (Math.random() - 0.5) * 100, // Random horizontal drift
-            moveY: (Math.random() - 0.5) * 100,  // Random vertical drift
-            isBlue: Math.random() < 0.35        // Some stars with a soft blue tint
+            moveSpeed: Math.random() * 40 + 20,
+            moveX: (Math.random() - 0.5) * 100,
+            moveY: (Math.random() - 0.5) * 100,
+            isBlue: Math.random() < 0.35
         }));
     });
 
@@ -25,15 +24,9 @@ const BackgroundStars = () => {
             <style>
                 {stars.map((star) => `
                     @keyframes drift-${star.id} {
-                        0% {
-                            transform: translate(0, 0);
-                        }
-                        50% {
-                            transform: translate(${star.moveX}px, ${star.moveY}px);
-                        }
-                        100% {
-                            transform: translate(0, 0);
-                        }
+                        0% { transform: translate(0, 0); }
+                        50% { transform: translate(${star.moveX}px, ${star.moveY}px); }
+                        100% { transform: translate(0, 0); }
                     }
                 `).join('')}
             </style>
@@ -62,50 +55,17 @@ const BackgroundStars = () => {
     );
 };
 
-
-// Shooting Star Component with random direction
+// Shooting Star Component
 const ShootingStar = () => {
     const [config] = useState(() => {
-        // Choose from a small set of good-looking directions
         const variant = Math.floor(Math.random() * 4);
-
-        let startX: number;
-        let startY: number;
-        let endX: number;
-        let endY: number;
+        let startX: number, startY: number, endX: number, endY: number;
 
         switch (variant) {
-            // 0: Top-left → Bottom-right
-            case 0:
-                startX = -10 + Math.random() * 10;    // -10vw to 0vw
-                startY = -10 + Math.random() * 10;    // -10vh to 0vh
-                endX = 110 + Math.random() * 20;      // 110vw to 130vw
-                endY = 60 + Math.random() * 20;       // 60vh to 80vh
-                break;
-
-            // 1: Top-right → Bottom-left
-            case 1:
-                startX = 100 + Math.random() * 20;    // 100vw to 120vw
-                startY = -10 + Math.random() * 10;    // -10vh to 0vh
-                endX = -20 - Math.random() * 20;      // -20vw to -40vw
-                endY = 60 + Math.random() * 20;       // 60vh to 80vh
-                break;
-
-            // 2: Right → Left, slight downward arc
-            case 2:
-                startX = 105 + Math.random() * 15;    // 105vw to 120vw
-                startY = 10 + Math.random() * 30;     // 10vh to 40vh
-                endX = -25 - Math.random() * 15;      // -25vw to -40vw
-                endY = startY + 20 + Math.random() * 15; // a bit lower
-                break;
-
-            // 3: Left → Right, slight downward arc
-            default:
-                startX = -25 - Math.random() * 15;    // -25vw to -40vw
-                startY = 10 + Math.random() * 30;     // 10vh to 40vh
-                endX = 105 + Math.random() * 15;      // 105vw to 120vw
-                endY = startY + 20 + Math.random() * 15;
-                break;
+            case 0: startX = -10 + Math.random() * 10; startY = -10 + Math.random() * 10; endX = 110 + Math.random() * 20; endY = 60 + Math.random() * 20; break;
+            case 1: startX = 100 + Math.random() * 20; startY = -10 + Math.random() * 10; endX = -20 - Math.random() * 20; endY = 60 + Math.random() * 20; break;
+            case 2: startX = 105 + Math.random() * 15; startY = 10 + Math.random() * 30; endX = -25 - Math.random() * 15; endY = startY + 20 + Math.random() * 15; break;
+            default: startX = -25 - Math.random() * 15; startY = 10 + Math.random() * 30; endX = 105 + Math.random() * 15; endY = startY + 20 + Math.random() * 15; break;
         }
 
         const deltaX = endX - startX;
@@ -121,41 +81,23 @@ const ShootingStar = () => {
         <>
             <style>{`
                 @keyframes ${animationId} {
-                    0% {
-                        transform: translate(0, 0);
-                        opacity: 0;
-                    }
-                    1% {
-                        opacity: 1;
-                    }
-                    99% {
-                        opacity: 1;
-                    }
-                    100% {
-                        transform: translate(${config.deltaX}vw, ${config.deltaY}vh);
-                        opacity: 0;
-                    }
+                    0% { transform: translate(0, 0); opacity: 0; }
+                    1% { opacity: 1; }
+                    99% { opacity: 1; }
+                    100% { transform: translate(${config.deltaX}vw, ${config.deltaY}vh); opacity: 0; }
                 }
             `}</style>
-            <div 
+            <div
                 className="absolute pointer-events-none z-[5]"
-                style={{
-                    left: `${config.startX}vw`,
-                    top: `${config.startY}vh`,
-                    width: '6px',
-                    height: '6px',
-                }}
+                style={{ left: `${config.startX}vw`, top: `${config.startY}vh`, width: '6px', height: '6px' }}
             >
-                {/* Single tiny glowing point – no body, no bar */}
-                <div 
+                <div
                     className="absolute rounded-full"
                     style={{
                         width: '3px',
                         height: '3px',
                         background: 'radial-gradient(circle, #ffffff 0%, #dfe9ff 45%, transparent 100%)',
-                        boxShadow:
-                            '0 0 6px rgba(220, 235, 255, 1), ' +
-                            '0 0 10px rgba(190, 215, 255, 0.9)',
+                        boxShadow: '0 0 6px rgba(220, 235, 255, 1), 0 0 10px rgba(190, 215, 255, 0.9)',
                         transform: 'translate(-1.5px, -1.5px)',
                         animation: `${animationId} 2.4s linear`,
                         zIndex: 1,
@@ -167,139 +109,29 @@ const ShootingStar = () => {
 };
 
 const HomePageSectionOne = () => {
-    // Home Section State
-    const words = ['Learn', 'Earn', 'Dream'];
-    const [currentWordIndex, setCurrentWordIndex] = useState(0);
-    const [displayedText, setDisplayedText] = useState('L');
-    const [isDeleting, setIsDeleting] = useState(false);
-    const [shootingStarKey, setShootingStarKey] = useState(0);
-    const [isHovered, setIsHovered] = useState(false); // Track hover manually for merging logic
-
-    // Scroll/Animation State
     const sectionRef = useRef<HTMLElement>(null);
     const [progress, setProgress] = useState(0);
-    const [showExclamation, setShowExclamation] = useState(false);
-    const [leftText, setLeftText] = useState("What's");
-    const [rightText, setRightText] = useState("Possible");
+    const [isHovered, setIsHovered] = useState(false);
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [shootingStarKey, setShootingStarKey] = useState(0);
 
-    // Typing effect
-    useEffect(() => {
-        const currentWord = words[currentWordIndex];
-        let timeout: ReturnType<typeof setTimeout> | undefined;
-
-        if (!isDeleting && displayedText === currentWord) {
-            timeout = setTimeout(() => setIsDeleting(true), 2000);
-        } else if (isDeleting && displayedText === '') {
-            setIsDeleting(false);
-            const nextIndex = (currentWordIndex + 1) % words.length;
-            setCurrentWordIndex(nextIndex);
-            setDisplayedText(words[nextIndex][0] || '');
-        } else if (!isDeleting && displayedText.length < currentWord.length) {
-            timeout = setTimeout(() => {
-                setDisplayedText(currentWord.substring(0, displayedText.length + 1));
-            }, 80);
-        } else if (isDeleting && displayedText.length > 0) {
-            timeout = setTimeout(() => {
-                setDisplayedText(displayedText.substring(0, displayedText.length - 1));
-            }, 40);
-        }
-
-        return () => {
-            if (timeout) clearTimeout(timeout);
-        };
-    }, [displayedText, isDeleting, currentWordIndex, words]);
-
-    const [lastScrambleTime, setLastScrambleTime] = useState(0);
-
-    // Decoding Effect Logic
-    useEffect(() => {
-        const decodeThreshold = 0.9;
-        const mergeThreshold = 0.97;
-        const now = Date.now();
-        
-        // Translations/Variants
-        // Nigerian/African (20%)
-        const nigerianLeft = [
-            "Kí ló", "Kedu", "Me ye", "Wetin", "Nso", "Uwe", "Gịnị", "Nini", "Yini"
-        ];
-        const nigerianRight = [
-            "le ṣee", "nwere ike", "zai yiwu", "fit sup", "ekeme", "dia", 
-            "ṣeé ṣe", "ga-eme", "wezekana", "kungenzeka"
-        ];
-
-        // International (80%)
-        const internationalLeft = [
-            "Qu'est", "Was", "Qué", "Che", "O que", // Romance/Germanic
-            "Hva", "Wat", "Vad", "Hvad", "Mikä", // Nordic/Dutch/Fin
-            "Chto", "Co", // Slavic
-            "Nani", "Shénme", "Mwo", // Asian
-            "Madha", "Kya", "Ne", "Ti" // Others
-        ];
-        const internationalRight = [
-            "possible", "möglich", "posible", "possibile", "possível", // Romance/Germanic
-            "mulig", "mogelijk", "möjligt", "mahdollista", // Nordic/Dutch/Fin
-            "vozmozhno", "mozliwe", // Slavic
-            "kanō", "kěnéng", "ganeung", // Asian
-            "mumkin", "sambhav", "mümkün", "dynatón" // Others
-        ];
-
-        if (progress > mergeThreshold) {
-            setLeftText("Anything");
-            setRightText(""); // Hide the second word
-        } else if (progress > decodeThreshold) {
-             // Throttle the scrambling to every 100ms
-             if (now - lastScrambleTime > 100) {
-                // 80% International, 20% Nigerian
-                const isNigerian = Math.random() < 0.2;
-                
-                if (isNigerian) {
-                    setLeftText(nigerianLeft[Math.floor(Math.random() * nigerianLeft.length)]);
-                    setRightText(nigerianRight[Math.floor(Math.random() * nigerianRight.length)]);
-                } else {
-                    setLeftText(internationalLeft[Math.floor(Math.random() * internationalLeft.length)]);
-                    setRightText(internationalRight[Math.floor(Math.random() * internationalRight.length)]);
-                }
-                setLastScrambleTime(now);
-            }
-        } else {
-            setLeftText("What's");
-            setRightText("Possible");
-        }
-    }, [progress, lastScrambleTime]);
-
-    // Scroll Handler for "What's Possible" transition
+    // Scroll Handler for background opacity
     useEffect(() => {
         const handleScroll = () => {
             if (!sectionRef.current) return;
-
-            const rect = sectionRef.current.getBoundingClientRect();
-            const sectionHeight = rect.height;
-            const windowHeight = window.innerHeight;
-            
-            // Total scroll distance available (height - viewport)
-            const distance = sectionHeight - windowHeight; 
-            
-            // Calculate progress (0 at top, 1 at bottom)
-            let scrollP = -rect.top / distance;
-            
-            if (scrollP < 0) scrollP = 0;
+            const scrollY = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            // Background fades in over the first half of the viewport height or so
+            let scrollP = scrollY / (viewportHeight * 0.8);
             if (scrollP > 1) scrollP = 1;
-
             setProgress(scrollP);
-            
-            if (scrollP > 0.95) {
-                setShowExclamation(true);
-            } else {
-                setShowExclamation(false);
-            }
         };
-
         window.addEventListener('scroll', handleScroll);
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Reset shooting star
+    // Shooting Star Reset
     useEffect(() => {
         const timer = setTimeout(() => {
             setShootingStarKey(prev => prev + 1);
@@ -308,222 +140,171 @@ const HomePageSectionOne = () => {
     }, [shootingStarKey]);
 
     const scrollToNext = () => {
-        window.scrollTo({
-            top: window.innerHeight * 2.5, // Scroll past this long section
-            behavior: 'smooth'
-        });
+        const nextSection = sectionRef.current?.nextElementSibling;
+        if (nextSection) {
+            nextSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            window.scrollTo({
+                top: window.innerHeight * 1.5,
+                behavior: 'smooth'
+            });
+        }
     };
 
-    // Calculations for "What's Possible" text movement
-    // Moves from diagonal corners to center
-    const leftX = -40 + (40 * progress); 
-    const leftY = -40 + (32 * progress);
-    const rightX = 40 - (40 * progress);
-    const rightY = 40 - (32 * progress);
-    
-    // Opacity for "What's Possible" text
-    const possibleOpacity = Math.min(1, progress * 3);
-
-    // Fade out for "REDEFINE" text (Thanos snap effect)
-    // Starts fading immediately, gone by 40% scroll
-    const redefineFadeProgress = Math.min(1, progress * 2.5);
-    const redefineOpacity = 1 - redefineFadeProgress;
-    const redefineBlur = redefineFadeProgress * 10; // 0px to 10px blur
-    const redefineScale = 1 + (redefineFadeProgress * 0.2); // Slight expansion
-
-    // Background Opacity
-    // Max of (Hover State, Scroll Progress State)
-    // Scroll State: Starts at 0, goes to 1. 
-    // But we want it to start at 0 (black) and go to 1 (bright) on scroll.
-    // And also show on Hover.
-    const scrollBgOpacity = progress; 
-    const effectiveBgOpacity = Math.max(isHovered ? 1 : 0, scrollBgOpacity);
+    const effectiveBgOpacity = Math.max(isHovered ? 1 : 0, progress);
 
     return (
-        <section 
-            ref={sectionRef} 
-            className="relative w-full" 
-            style={{ height: '300vh' }} // Long section to scroll through
+        <section
+            ref={sectionRef}
+            className="relative w-full overflow-visible min-h-screen bg-black"
         >
-            <div className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-black">
-                {/* Logo container */}
-                <div 
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[200px] h-[175px] sm:w-[300px] sm:h-[262px] md:w-[400px] md:h-[350px] lg:w-[500px] lg:h-[437px] xl:w-[700px] xl:h-[611px] 2xl:w-[916.64px] 2xl:h-[799.61px] cursor-pointer group/logo"
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
-                >
-                    {/* Default logo */}
-                    <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered ? 'opacity-0' : 'opacity-100'}`}>
-                        <Icon 
-                            name={Icons.AbleALogo} 
-                            fill="none" 
-                            stroke="#A7A6A6" 
-                            strokeWidth={1} 
-                            className="w-full h-full"
-                        />
-                    </div>
-                    {/* Hover logo */}
-                    <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-                        <Icon 
-                            name={Icons.AbleALogo} 
-                            fill="#A7A6A609" 
-                            stroke="#A7A6A609" 
-                            strokeWidth={1} 
-                            className="w-full h-full"
-                        />
-                    </div>
-                </div>
-
+            {/* Sticky Background - Stays fixed while content scrolls */}
+            <div className="sticky top-0 left-0 w-full h-screen overflow-hidden pointer-events-none">
                 {/* Background image */}
                 <div className="absolute inset-0 z-0">
-                    <img 
-                        src={BackgroundImagePath} 
-                        alt="background" 
-                        className="w-full h-full object-cover will-change-opacity"
+                    <img
+                        src={BackgroundImagePath}
+                        alt="background"
+                        className="w-full h-full object-cover transition-opacity duration-300"
                         style={{ opacity: effectiveBgOpacity }}
                     />
-                    {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#191B1D]/20 to-[#191B1D] pointer-events-none" />
                 </div>
 
                 <BackgroundStars />
                 <ShootingStar key={shootingStarKey} />
+            </div>
 
-                {/* "REDEFINE THE WAY YOU..." Text - Fades Out */}
-                <div 
-                    className='absolute z-20 text-white uppercase opacity-100 hidden lg:block p-0 m-0'
-                    style={{
-                        top: '578px',
-                        left: '70px',
-                        width: '646px',
-                        color: '#FFFFFF',
-                        textAlign: 'left',
-                        fontFamily: 'ArialRoundedMt, sans-serif',
-                        fontWeight: 'bold',
-                        letterSpacing: '0px',
-                        textTransform: 'uppercase',
-                        overflow: 'visible',
-                        maxWidth: 'calc(100vw - 140px)',
-                        opacity: redefineOpacity,
-                        filter: `blur(${redefineBlur}px)`,
-                        transform: `scale(${redefineScale})`,
-                        pointerEvents: redefineOpacity <= 0 ? 'none' : 'auto'
-                    }}
-                >
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0px' }}>
-                        <div style={{ fontSize: '70px', lineHeight: '80px', fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '-1px' }}>
-                            REDEFINE
-                        </div>
-                        <div style={{ fontSize: '70px', lineHeight: '80px', fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '-1px' }}>
-                            THE WAY
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginTop: '8px' }}>
-                            <span style={{ fontSize: '70px', lineHeight: '80px', fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '-1px' }}>
-                                YOU
-                            </span>
-                            <span 
-                                className='text-white capitalize inline-flex items-center justify-center'
-                                style={{
-                                    padding: '0',
-                                    letterSpacing: '12.4px',
-                                    fontSize: '62px',
-                                    lineHeight: '72px',
-                                    height: '72px',
-                                    minWidth: '226px',
-                                    display: 'inline-flex',
-                                    fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif',
-                                    fontWeight: '700',
-                                    textShadow: '0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3)'
-                                }}
-                            >
-                                {displayedText}
-                                <span className='animate-pulse ml-1'>|</span>
-                            </span>
+            {/* Main Content Area - Relative and scrolls naturally */}
+            <div className="relative z-20 w-full flex flex-col items-center mt-[-100vh]">
+                {/* Centering Spacer for first viewport */}
+                <div className="min-h-screen flex items-center justify-center py-20">
+                    {/* Hover Target - Larger than the text to be more sensitive */}
+                    <div
+                        className="max-w-3xl w-full mx-auto pointer-events-auto px-4 py-12"
+                        onMouseEnter={() => setIsHovered(true)}
+                        onMouseLeave={() => setIsHovered(false)}
+                    >
+                        <div className="max-w-xl w-full text-white mx-auto space-y-8">
+                            {/* Branding Line */}
+                            <div className="text-left space-y-4">
+                                <p className="text-xl sm:text-2xl text-gray-400 italic">From the ground beneath us to the stars above</p>
+                                <div className="w-16 h-[1px] bg-white/20" />
+                            </div>
+
+                            {/* Statement Body */}
+                            <div className="space-y-6 text-lg sm:text-xl leading-relaxed font-light">
+                                <p>
+                                    It started small - could we build this? Could we make that work? But somewhere between the late nights, the drama, the failures and small wins, the question evolved. We stopped asking if things were possible and started asking what's really impossible?
+                                </p>
+
+                                <p className="font-semibold text-2xl">
+                                    The answer, we realized, is: not much.
+                                </p>
+
+                                {!isExpanded && (
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); setIsExpanded(true); }}
+                                        className="text-gray-400 hover:text-white transition-colors underline cursor-pointer"
+                                    >
+                                        read more
+                                    </button>
+                                )}
+
+                                {isExpanded && (
+                                    <div className="space-y-6 animate-in fade-in slide-in-from-top-4 duration-700 pt-6 border-t border-white/10">
+                                        <p>
+                                            We come from a place where dreaming big wasn't always encouraged. Where building spacecraft seemed laughable and creating world-changing software felt out of reach. But we kept asking the question anyway. And the more we asked, the more we realized that the only real limitation was whether we were willing to try.
+                                        </p>
+                                        <p>
+                                            That's why we built able.
+                                        </p>
+                                        <p>
+                                            able isn't just a company - it's a platform for possibility. It's our answer to everyone who said something couldn't be done. Every product we create, from software tools to our everlasting dream of building spacecraft, exists because we refused to accept that "impossible" means anything real.
+                                        </p>
+                                        <p>
+                                            We've organized everything we build around three principles: <span className="font-bold text-white">learn</span>, <span className="font-bold text-white">earn</span>, and <span className="font-bold text-white">dream</span>. These three circles form the ecosystem of what we believe fuels human possibility.
+                                        </p>
+                                        <div className="pl-6 border-l-2 border-white/20 space-y-4 my-8 italic">
+                                            <p><span className="font-extrabold text-white">Learn</span> - because knowledge is the foundation of everything audacious</p>
+                                            <p><span className="font-extrabold text-white">Earn</span> - because sustainability lets dreams become reality</p>
+                                            <p><span className="font-extrabold text-white">Dream</span> - because without reaching for the stars, we'd never leave the ground</p>
+                                        </div>
+                                        <p>
+                                            Where these three overlap is where we build. That's our Venn diagram. That's our filter for what matters.
+                                        </p>
+                                        <p>
+                                            In mathematics, epsilon (ε) represents an arbitrarily small positive quantity - the smallest amount you can add to make something larger. That's what we do. We add epsilon to what's possible. We take what everyone thinks is the limit and push it just a little bit further. Then a little further again.
+                                        </p>
+                                        <p>
+                                            Some people will think we're crazy. That's fine. We've heard it before.
+                                        </p>
+                                        <p>
+                                            able exists to prove that you can just build cool stuff. That the gap between "wouldn't it be cool if..." and actually doing it is smaller than most people think. That spacecraft aren't just for governments and billionaires. That transformative software doesn't require a Stanford degree.
+                                        </p>
+                                        <p>
+                                            This is our platform. This is our proof.
+                                        </p>
+                                        <p className="font-bold text-white text-3xl mt-12 pb-4">
+                                            Welcome to able.
+                                        </p>
+                                    </div>
+                                )}
+
+                                {/* Signatures - Always at the bottom of the visible content */}
+                                <div className="pt-12 flex flex-wrap gap-12">
+                                    <div className="flex flex-col">
+                                        <span
+                                            className="text-5xl sm:text-7xl text-white h-20"
+                                            style={{ fontFamily: "'Dancing Script', cursive" }}
+                                        >
+                                            emmanuel
+                                        </span>
+                                        <div className="w-full h-[1px] bg-white/30 mt-2" />
+                                        <span className="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2 font-semibold">Emmanuel Obaze</span>
+                                    </div>
+
+                                    <div className="flex flex-col">
+                                        <span
+                                            className="text-5xl sm:text-7xl text-white h-20"
+                                            style={{ fontFamily: "'Dancing Script', cursive" }}
+                                        >
+                                            David
+                                        </span>
+                                        <div className="w-full h-[1px] bg-white/30 mt-2" />
+                                        <span className="text-xs uppercase tracking-[0.2em] text-gray-500 mt-2 font-semibold">David Adebayo</span>
+                                    </div>
+                                </div>
+
+                                {isExpanded && (
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }}
+                                        className="mt-8 text-gray-400 hover:text-white transition-colors underline cursor-pointer block"
+                                    >
+                                        show less
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                {/* Responsive Text (Mobile) - Fades Out */}
-                <div 
-                    className='absolute left-4 sm:left-6 md:left-8 lg:hidden bottom-8 sm:bottom-12 md:bottom-16 z-20 max-w-[90%] sm:max-w-[80%] md:max-w-[70%]'
-                    style={{
-                        opacity: redefineOpacity,
-                        filter: `blur(${redefineBlur}px)`,
-                        transform: `scale(${redefineScale})`,
-                        pointerEvents: redefineOpacity <= 0 ? 'none' : 'auto'
-                    }}
-                >
-                     <div className='flex flex-col items-start gap-0'>
-                        {/* Line 1: REDEFINE */}
-                        <p className='p-0 m-0 leading-tight text-[20px] sm:text-[26px] md:text-[30px] text-white uppercase' style={{ fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '0px' }}>REDEFINE</p>
-                        {/* Line 2: THE WAY */}
-                        <p className='p-0 m-0 leading-tight text-[20px] sm:text-[26px] md:text-[30px] text-white uppercase' style={{ fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '0px' }}>THE WAY</p>
-                        {/* Line 3: YOU + dynamic word */}
-                        <div className='flex items-baseline flex-wrap gap-1 mt-1'>
-                            <span className='text-[20px] sm:text-[26px] md:text-[30px] text-white uppercase' style={{ fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', letterSpacing: '0px' }}>YOU</span>
-                            <span className='py-0.5 px-1.5 sm:py-1 sm:px-2.5 md:py-1.5 md:px-3 text-white capitalize tracking-[2px] sm:tracking-[3px] md:tracking-[4px] text-[20px] sm:text-[26px] md:text-[30px] text-center' style={{ fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif', fontWeight: '700', textShadow: '0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3)' }}>{displayedText}</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* "What's Possible" Text - Fades In and Converges */}
-                <div className="relative z-20 w-full h-full flex items-center justify-center text-white font-bold"
-                    style={{ 
-                        fontFamily: '"Orbitron", "Exo 2", "Rajdhani", sans-serif',
-                        pointerEvents: 'none' // Let clicks pass through
-                    }}
-                >
-                    {/* Word 1: What's */}
-                    <span 
-                        style={{ 
-                            transform: `translate(${leftX}vw, ${leftY}vh)`,
-                            opacity: possibleOpacity,
-                            zIndex: 20,
-                            position: 'absolute',
-                            fontWeight: 800,
-                            letterSpacing: '2px',
-                            marginTop: leftText === "Anything" ? '10vh' : '0'
-                        }}
-                        className={`will-change-transform leading-none ${leftText === "Anything" ? 'text-4xl md:text-6xl lg:text-8xl' : 'text-6xl md:text-8xl lg:text-[10rem]'}`}
+                    {/* Scroll Indicator - Fixed at bottom of viewport */}
+                    <button
+                        onClick={scrollToNext}
+                        className="fixed bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center w-12 h-12 text-white hover:text-gray-400 transition-colors cursor-pointer"
+                        style={{ opacity: progress > 0.5 ? 0 : (1 - progress * 2) }}
+                        aria-label="Scroll down"
                     >
-                        {leftText}
-                    </span>
-
-                    {/* Word 2: Possible? / Possible! */}
-                    <span 
-                        style={{ 
-                            transform: `translate(${rightX}vw, ${rightY}vh)`, 
-                            opacity: possibleOpacity,
-                            color: 'white',
-                            zIndex: 20,
-                            position: 'absolute',
-                            marginTop: '1vh',
-                            fontWeight: 800,
-                            letterSpacing: '2px'
-                        }}
-                        className="will-change-transform text-6xl md:text-8xl lg:text-[10rem] leading-none"
-                    >
-                        {rightText}{!rightText && showExclamation ? '' : (showExclamation ? '!' : '?')}
-                    </span>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" strokeWidth="2"
+                            strokeLinecap="round" strokeLinejoin="round"
+                            className="animate-bounce"
+                        >
+                            <path d="M12 5v14M19 12l-7 7-7-7" />
+                        </svg>
+                    </button>
                 </div>
-
-                {/* Scroll Indicator */}
-                <button 
-                    onClick={scrollToNext}
-                    className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center w-12 h-12 text-white hover:text-[#A7A6A6] transition-colors cursor-pointer"
-                    style={{ opacity: 1 - progress * 3 }}
-                    aria-label="Scroll down"
-                >
-                    <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        width="24" height="24" viewBox="0 0 24 24" 
-                        fill="none" stroke="currentColor" strokeWidth="2" 
-                        strokeLinecap="round" strokeLinejoin="round"
-                        className="animate-bounce"
-                    >
-                        <path d="M12 5v14M19 12l-7 7-7-7" />
-                    </svg>
-                </button>
             </div>
         </section>
     );
